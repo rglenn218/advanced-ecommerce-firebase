@@ -106,6 +106,7 @@ function ProductCard({
                             <InputGroup className="product-card-quantity">
                                 <Button
                                     variant="outline-secondary"
+                                    aria-label='Decrease quantity'
                                     onClick={() =>
                                         dispatch(
                                             updateQuantity({
@@ -127,6 +128,7 @@ function ProductCard({
 
                                 <Button
                                     variant="outline-secondary"
+                                    aria-label='Increase quantity'
                                     onClick={() =>
                                         dispatch(
                                             updateQuantity({
