@@ -12,7 +12,7 @@ import type { UserProfile } from '../types/User'
 export const registerUser = async (
     email: string,
     password: string,
-    userData: Omit<UserProfile, 'uid' | 'email' | 'createdAt' | 'favorites'>
+    userData: Omit<UserProfile, 'uid' | 'email' | 'createdAt' | 'favorites' | 'isAdmin'>
 ) => {
     const userCredential = await createUserWithEmailAndPassword(
         auth, 
@@ -26,6 +26,7 @@ export const registerUser = async (
         name: userData.name,
         shippingAddress: userData.shippingAddress,
         favorites: [],
+        isAdmin: false,
         createdAt: new Date()
     }
 

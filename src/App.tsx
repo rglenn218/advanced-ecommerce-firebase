@@ -16,6 +16,7 @@ import Orders from "./pages/Orders";
 import OrderDetails from "./pages/OrderDetails";
 import ScrollToTop from "./effects/ScrollToTop";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./components/AdminRoute";
 import Footer from "./components/Footer";
 
 function App() {
@@ -56,9 +57,9 @@ function App() {
           } 
         />
         <Route path="/admin" element={
-        <ProtectedRoute>
+        <AdminRoute>
           <ProductManager />
-        </ProtectedRoute>
+        </AdminRoute>
       }
       />
       </Routes>
