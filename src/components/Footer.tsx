@@ -1,10 +1,27 @@
+import { useEffect, useState } from 'react'
 import { Container } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '../hooks/useAuth'
+import { getUserProfile } from '../services/userService'
 
 function Footer() {
     const { currentUser } = useAuth()
+    const [isAdmin, setIsAdmin] = useState(false)
+
+    useEffect(() => {
+        const checkAdminStatus = async () => {
+            if (!currentUser) {
+                setIsAdmin(false)
+                return
+            }
+
+            const userProfile = await getUserProfile(currentUser.uid)
+            setIsAdmin(Boolean(userProfile?.isAdmin))
+        }
+
+        checkAdminStatus()
+    }, [currentUser])
 
     return (
         <footer className="site-footer mt-0">
@@ -26,9 +43,11 @@ function Footer() {
                         <>
                             <Link to="/profile">Profile</Link>
 
-                            <Link to="/admin">
-                                Admin Dashboard
-                            </Link>
+                            {isAdmin && (
+                                <Link to="/admin">
+                                    Admin Dashboard
+                                </Link>
+                            )}
                         </>
                     )}
                 </nav>

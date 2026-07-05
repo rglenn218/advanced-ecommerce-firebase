@@ -18,5 +18,6 @@ export interface UserProfile {
     shippingAddress: Address
     billingAddress?: Address
     favorites: string[]
+    isAdmin: boolean 
     createdAt: Date
 }

@@ -11,8 +11,10 @@ module.exports = {
             {
                 tsconfig: {
                     jsx: 'react-jsx',
+                    module: 'esnext',
+                    target: 'es2020',
                     esModuleInterop: true,
-                    types: ['jest', '@testing-library/jest-dom'],
+                    types: ['jest', '@testing-library/jest-dom', 'vite/client'],
                 },
             },
         ],
