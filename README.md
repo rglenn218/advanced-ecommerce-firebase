@@ -8,6 +8,115 @@ Rachel Glenn
 
 ---
 
+# !!!IMPORTANT - V.2 UPDATE!!!
+
+This project has been expanded beyond the original Firebase e-commerce assignment to include production-ready deployment, automated testing, continuous integration/continuous deployment (CI/CD), and role-based authorization.
+
+## Live Application
+
+**Production Site:** https://advanced-ecommerce-firebase.vercel.app
+
+The application is automatically deployed through GitHub Actions after all tests and production builds pass successfully.
+
+---
+
+## What's New
+
+### Automated CI/CD Pipeline
+
+This project now includes a complete Continuous Integration / Continuous Deployment pipeline using **Github Actions** and **Vercel**.
+
+Every push to the `main` branch automatically:
+
+1. Installs project dependencies 
+2. Runs all Jest unit and integration tests
+3. Creates a production build using Vite
+4. Deploys the application to Vercel
+
+If any tests or the production build fail, deployment is automatically cancelled.
+
+This ensures only tested, production-ready code is published.
+
+---
+
+### Automated Testing
+
+The project now includes automated testing using **Jest** and **React Testing Library**.
+
+Current test coverage includes:
+
+- ProductCard component rendering
+- Cart component behvior
+- Cart integration (adding products updates the cart)
+- Protected administrator route authorization
+
+These tests run automatically through GitHub Actions before every deployment.
+
+---
+
+### Administrator Authorization
+
+Version 2 introduces role-based authorization for product management.
+
+All newly registered users are automatically created with:
+
+```ts
+isAdmin: false
+```
+
+The Product Manager dashboard is protected by a dedicated `AdminRoute` component.
+
+Access requires:
+
+- A logged-in Firebase Authentication user
+- A Firestore user document containing:
+
+```ts
+isAdmin: true
+```
+
+Users without administrator privileges receive an Access Denied page if they attempt to manually navigate to `/admin`. 
+
+Additionally, the Admin Dashboard link in the `Footer` component is hidden from non-admin users.
+
+---
+
+## Instructor Notes
+
+To test the Product Manager dashboard:
+
+1. Register a normal account.
+2. Open the Firebase Console.
+3. Navigate to:
+
+```
+Firestore Database
+→ users
+→ your user document
+```
+
+4. Add the following field: 
+
+```
+Field: isAdmin
+Type: Boolean
+Value: true
+```
+
+5. Sign out and log back in.
+
+The account will now have access to the Product Manager dashboard.
+
+---
+
+### Why this approach?
+
+Administrator permissions are stored in Firestore rather than hard-coded into the application.
+
+This allows instructors (or anyone cloning this repository) to create their own administrator accounts without modifying any application code while preventing standard users on the hosted Vercel app from accessing product management functionality. 
+
+===
+
 ## Project Overview 
 
 This project was built as an advanced e-commerce Firebase application. It replaces Fakestore/API-based data with Firebase Authentication and Firestore collections.
@@ -43,6 +152,12 @@ The app allows users to:
 - Google Fonts
 - React Icons
 
+v2:
+- Jest
+- React Testing Library
+- GitHub Actions
+- Vercel
+
 ---
 
 ## Key Highlights
@@ -53,6 +168,12 @@ The app allows users to:
 - Responsive mobile-friendly design
 - Admin product dashboard
 - Enhanced UI/UX throughout the app 
+
+v2:
+- Role-based administrator authorization
+- Automated CI/CD pipeline with GitHub Actions
+- Automated deployment to Vercel
+- Unit and integration testing with Jest
 
 ## Firebase Features Used
 
